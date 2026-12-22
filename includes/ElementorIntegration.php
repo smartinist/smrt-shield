@@ -195,7 +195,9 @@ class ElementorIntegration extends Protection {
         Logger::log( $form_id, $reason, $honeypot_value );
 
         // Add a generic error message to block Elementor submission
-        $error_message = esc_html__( 'Ein Fehler ist aufgetreten. Bitte laden Sie die Seite neu und versuchen Sie es erneut.', 'smrt-shield' );
+        $error_message = 'Rechenaufgabe falsch beantwortet' === $reason
+            ? esc_html__( 'Bitte lösen Sie die neue Rechenaufgabe. Falls keine neue Aufgabe erscheint, laden Sie die Seite neu.', 'smrt-shield' )
+            : esc_html__( 'Ein Fehler ist aufgetreten. Bitte laden Sie die Seite neu und versuchen Sie es erneut.', 'smrt-shield' );
         
         // This adds an error to the internal errors array, preventing success actions (like emails)
         $ajax_handler->add_error( 'smrt_shield_error', $error_message );

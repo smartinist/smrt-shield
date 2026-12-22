@@ -2,7 +2,7 @@
 
 ## Was ist smrt-shield?
 
-Ein **WordPress-Plugin** für **Bricks- und Elementor-Pro-Formulare**, das mehrschichtigen Spam-Schutz ohne externe Prüfdienste bietet. Ein kleines lokales Frontend-Skript erneuert dynamische Aufgaben; die Prüfung bleibt vollständig auf der eigenen WordPress-Installation. Autor: **SMARTini**. Version: **2.3.0**.
+Ein **WordPress-Plugin** für **Bricks- und Elementor-Pro-Formulare**, das mehrschichtigen Spam-Schutz ohne externe Prüfdienste bietet. Ein kleines lokales Frontend-Skript erneuert dynamische Aufgaben; die Prüfung bleibt vollständig auf der eigenen WordPress-Installation. Autor: **SMARTini**. Version: **2.3.1**.
 
 ---
 
@@ -44,6 +44,10 @@ Alle Klassen nutzen den Namespace `SmrtShield`. Der Autoloader in `smrt-shield.p
 Im nativen Formularelement unter **Inhalt → SMRT-Shield** lässt sich der Schutz pro Formular ausschalten, unsichtbar aktivieren oder um eine Rechenaufgabe ergänzen. Ohne Einstellung bleibt der Schutz aus. Bestehende Elementor-Einstellungen bleiben erhalten.
 
 Die Integration registriert den Schalter über `bricks/elements/form/controls`. Der Filter `bricks/frontend/render_element` ergänzt die Felder vor der Übernahme in die Builder-Vorschau. `bricks/form/validate` prüft die Eingaben vor den Formularaktionen. Nach Fehler und Erfolg fordert das Frontend eine neue Aufgabe an.
+
+### Klassische Elementor-Formulare ab 2.3.1
+
+Nach einer Erfolgsmeldung oder einer Fehlermeldung erneuert das Skript die Rechenaufgabe. Bei einer falschen Antwort bleiben die anderen Eingaben erhalten. Falls die Aufgabe nicht aktualisiert werden kann, weist die Fehlermeldung auf das Neuladen der Seite hin.
 
 ### Toggle im Elementor Editor
 

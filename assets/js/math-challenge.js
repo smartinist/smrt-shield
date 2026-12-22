@@ -180,6 +180,18 @@
                 scan( node, false );
             } );
 
+            // Classic Elementor appends a result message directly to the form.
+            // Each math proof is single-use, even after an incorrect answer.
+            const form = mutation.target;
+            if ( form.matches?.( 'form.elementor-form' ) &&
+                Array.from( mutation.addedNodes ).some( node => node.matches?.( '.elementor-message' ) ) &&
+                form.querySelector( '[data-smrt-shield-math]' ) ) {
+                const container = form.querySelector( '[data-smrt-shield-form]' );
+                if ( container ) {
+                    refreshForm( container, 'retry' );
+                }
+            }
+
             // A popup can be inserted fully and then reset by Elementor in the
             // same lifecycle. A short debounced pass runs after that sequence.
             const addsProtectedForm = Array.prototype.some.call( mutation.addedNodes, function ( node ) {
