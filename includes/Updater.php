@@ -108,7 +108,7 @@ class Updater {
             'requires_php'  => $release['requires_php'],
             'tested'        => $release['tested'],
             'sections'      => [
-                'description' => __( 'Unsichtbarer Spam-Schutz und Rechenaufgabe für Elementor Pro Formulare.', 'smrt-shield' ),
+                'description' => __( 'Unsichtbarer Spam-Schutz und Rechenaufgabe für Elementor Pro und Bricks.', 'smrt-shield' ),
                 'changelog'   => $release['changelog'],
             ],
         ];

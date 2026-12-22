@@ -104,6 +104,27 @@
             } );
     }
 
+    // Bricks emits these events on document. A math proof is single-use.
+    function renewBricksForm( event ) {
+        const id = event.detail?.elementId;
+        if ( ! id ) {
+            return;
+        }
+        document.querySelectorAll( 'form.brxe-form[data-element-id]' ).forEach( function ( form ) {
+            if ( form.dataset.elementId !== id ) {
+                return;
+            }
+            const container = form.querySelector( '[data-smrt-shield-form]' );
+            const token = form.querySelector( '[data-smrt-shield-token]' );
+            if ( ! container || ( token && event.detail.formData?.get?.( token.name ) !== token.value && event.detail.formData?.has?.( token.name ) ) ) {
+                return;
+            }
+            refreshForm( container, 'retry' );
+        } );
+    }
+    document.addEventListener( 'bricks/form/error', renewBricksForm );
+    document.addEventListener( 'bricks/form/success', renewBricksForm );
+
     // Atomic Forms 4.4 serialize only their own inputs. Send proof as separate
     // request parameters so it never becomes part of Elementor's submitted data.
     document.addEventListener( 'elementor/atomic-form/before-submit', function ( event ) {

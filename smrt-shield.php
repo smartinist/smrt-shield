@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Smrt-Shield
- * Description: Unsichtbarer, hochgradig effektiver Spam-Schutz für Elementor Pro Formulare.
- * Version: 2.2.0
+ * Description: Spam-Schutz mit optionaler Rechenaufgabe für Bricks und Elementor Pro.
+ * Version: 2.3.0
  * Author: SMARTini
  * Text Domain: smrt-shield
  * Update URI: https://github.com/smartinist/smrt-shield
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'SMRT_SHIELD_VERSION', '2.2.0' );
+define( 'SMRT_SHIELD_VERSION', '2.3.0' );
 define( 'SMRT_SHIELD_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMRT_SHIELD_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SMRT_SHIELD_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -59,3 +59,10 @@ add_action( 'plugins_loaded', function() {
         new \SmrtShield\AdminPage();
     }
 } );
+
+// Bricks is a theme. Its constants become available after plugins_loaded.
+add_action( 'after_setup_theme', static function () {
+    if ( defined( 'BRICKS_VERSION' ) ) {
+        new \SmrtShield\BricksIntegration();
+    }
+}, 20 );
